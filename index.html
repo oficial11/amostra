@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="en" >
+<head>
+  <meta charset="UTF-8">
+  <title>Untitled</title>
+  
+
+</head>
+<body>
+<!-- partial:index.partial.html -->
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Espaço Florescer — Presente Surpresa</title>
+  <meta name="description" content="Ganhe 35% em qualquer serviço 4D do Espaço Florescer. Clique no presente e desbloqueie sua surpresa!" />
+  <style>
+    :root{
+      /* Rosa principal aproximado da logo */
+      --rosa:#f7a8c8;
+      --rosa-escuro:#db6fa2;
+      --rosa-vivo:#ff4fa0;
+      --branco:#ffffff;
+      --sombra: rgba(0,0,0,.25);
+      --verde-whats:#25d366;
+      --preto:#111;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; color:#222;
+      /* fundo sólido + brilho suave sem “faixas” de cor */
+      background:
+        radial-gradient(1200px 800px at 20% 10%, rgba(255,255,255,.45), transparent 60%),
+        radial-gradient(1000px 700px at 80% 0%, rgba(255,255,255,.35), transparent 60%),
+        radial-gradient(700px 700px at 50% 120%, rgba(255,255,255,.25), transparent 60%),
+        var(--rosa);
+      overflow-x:hidden;
+    }
+
+    /* brilhinhos de fundo */
+    .sparkles{position:fixed; inset:0; pointer-events:none; z-index:0}
+    .sparkles span{
+      position:absolute; width:3px; height:3px; background:rgba(255,255,255,.9); border-radius:50%;
+      box-shadow:0 0 8px rgba(255,255,255,.9);
+      animation: twinkle 3s infinite ease-in-out;
+    }
+    @keyframes twinkle{
+      0%,100%{opacity:.2; transform:scale(.8)}
+      50%{opacity:1; transform:scale(1.3)}
+    }
+
+    header{z-index:2; position:relative; text-align:center; padding:16px 12px}
+    header img{height:84px; width:auto; filter: drop-shadow(0 2px 8px var(--sombra));}
+
+    .container{position:relative; z-index:2; display:flex; flex-direction:column; align-items:center; padding:10px 16px 64px}
+
+    /* --------- PRESENTE 3D (CSS puro) --------- */
+    .gift-wrap{
+      margin-top:10px;
+      display:flex; flex-direction:column; align-items:center; justify-content:center; gap:10px;
+      user-select:none;
+    }
+    .call{
+      font-weight:700; color:#fff; text-shadow:0 2px 10px var(--sombra);
+      animation: pulseText 1.8s infinite;
+    }
+    @keyframes pulseText{50%{opacity:.6}}
+
+    .gift{
+      width:180px; height:180px; position:relative; cursor:pointer; transform-style:preserve-3d;
+      animation: float 2.6s ease-in-out infinite, glow 2.2s ease-in-out infinite;
+      filter: drop-shadow(0 10px 25px rgba(219,111,162,.55));
+    }
+    @keyframes float{50%{transform:translateY(-6px) rotateX(0) rotateY(0)}}
+    @keyframes glow{0%,100%{filter:drop-shadow(0 10px 25px rgba(219,111,162,.55))}50%{filter:drop-shadow(0 14px 35px rgba(255,79,160,.75))}}
+
+    /* Caixa */
+    .box{
+      position:absolute; inset:0; border-radius:14px;
+      background:
+        linear-gradient(145deg, #ffc2dd 0%, #ff7fb5 60%, #ff4fa0 100%);
+    }
+    /* Sombra base */
+    .shadow{
+      position:absolute; left:16px; right:16px; bottom:-14px; height:24px; border-radius:50%;
+      background: radial-gradient(closest-side, rgba(0,0,0,.3), transparent);
+      filter: blur(2px);
+    }
+    /* Fita vertical */
+    .ribbon-v{
+      position:absolute; top:0; bottom:0; left:calc(50% - 18px); width:36px; border-radius:10px;
+      background: linear-gradient(180deg, #fff 0%, #ffd2e6 35%, #fff 70%);
+      mix-blend-mode: screen; opacity:.9;
+    }
+    /* Fita horizontal */
+    .ribbon-h{
+      position:absolute; left:0; right:0; top:calc(50% - 18px); height:36px; border-radius:10px;
+      background: linear-gradient(90deg, #fff 0%, #ffd2e6 35%, #fff 70%);
+      mix-blend-mode: screen; opacity:.9;
+    }
+    /* Tampa com laço */
+    .lid{
+      position:absolute; left:-6px; right:-6px; top:-22px; height:56px; border-radius:14px;
+      background: linear-gradient(145deg, #ffd6e8 0%, #ff9bc7 60%, #ff66af 100%);
+      box-shadow: 0 6px 0 rgba(0,0,0,.08);
+      animation: shine 2.8s linear infinite;
+      overflow:hidden;
+    }
+    /* brilho que corre */
+    .lid::after{
+      content:""; position:absolute; top:0; left:-120%; width:60%; height:100%;
+      background: linear-gradient(75deg, transparent, rgba(255,255,255,.55), transparent);
+      animation: sweep 2.8s linear infinite;
+    }
+    @keyframes sweep{0%{left:-120%}100%{left:160%}}
+    @keyframes shine{0%,100%{filter:brightness(1)}50%{filter:brightness(1.2)}}
+
+    /* Laço */
+    .bow{
+      position:absolute; top:-34px; left:50%; transform:translateX(-50%);
+      width:140px; height:70px;
+    }
+    .bow .loop{
+      position:absolute; top:0; width:70px; height:70px; border-radius:50%;
+      background: radial-gradient(circle at 30% 30%, #fff, #ffd6e8 40%, #ff7fb5 70%, #ff4fa0 100%);
+      box-shadow: inset -6px -8px 12px rgba(0,0,0,.08);
+    }
+    .bow .loop.left{left:-5px; transform:skewX(-10deg)}
+    .bow .loop.right{right:-5px; transform:skewX(10deg)}
+    .bow .knot{
+      position:absolute; left:50%; transform:translateX(-50%);
+      top:20px; width:34px; height:34px; border-radius:50%;
+      background: radial-gradient(circle at 30% 30%, #fff, #ffd6e8 40%, #ff7fb5 70%, #ff4fa0 100%);
+      box-shadow: inset -5px -7px 10px rgba(0,0,0,.1);
+    }
+
+    /* dica “clique” */
+    .hint{ margin-top:8px; color:#fff; font-weight:700; text-shadow:0 2px 8px var(--sombra) }
+
+    /* Explosão / confete */
+    .confetti{ position:fixed; inset:0; pointer-events:none; z-index:999 }
+    .piece{
+      position:absolute; width:10px; height:16px; opacity:.9;
+      transform: translate(-50%, -50%) rotate(0);
+      animation: fall linear forwards;
+    }
+    @keyframes fall{
+      to{ transform: translate(var(--tx), var(--ty)) rotate(var(--rot)); opacity:0 }
+    }
+
+    /* --------- SEÇÃO REVELADA --------- */
+    .reveal{ display:none; width:min(1100px, 96%); margin:24px auto 64px; }
+    .card{
+      background:#fff; border-radius:16px; box-shadow:0 10px 30px rgba(0,0,0,.12);
+      padding:18px; margin:12px 0;
+    }
+    .win{
+      display:flex; flex-wrap:wrap; align-items:center; gap:16px; justify-content:center;
+      border-left:6px solid var(--rosa-vivo);
+    }
+    .win h2{margin:0; color:var(--preto)}
+    .badge{
+      background:linear-gradient(135deg, #ff8cc2, #ff4fa0); color:#fff; padding:10px 14px; border-radius:999px;
+      font-weight:800; font-size:1.15rem; box-shadow:0 6px 16px rgba(255,79,160,.35);
+      animation: pulseBadge 2s infinite;
+    }
+    @keyframes pulseBadge{50%{transform:scale(1.05)}}
+
+    .coupon{
+      display:flex; gap:10px; align-items:center; justify-content:center; margin-top:6px; flex-wrap:wrap;
+    }
+    .chip{
+      border:2px dashed var(--rosa-escuro); color:var(--rosa-escuro); padding:8px 14px; border-radius:10px; font-weight:800;
+      background:rgba(247,168,200,.15)
+    }
+    .copy{ background:var(--rosa-vivo); color:#fff; border:0; padding:10px 14px; border-radius:10px; font-weight:700; cursor:pointer }
+    .copy:active{ transform:scale(.98) }
+
+    /* Carrossel (direita -> esquerda) */
+    .carousel{
+      overflow:hidden; border-radius:16px; position:relative;
+    }
+    .track{
+      display:flex; gap:12px; padding:8px; animation: scroll 22s linear infinite;
+    }
+    .slide{
+      min-width:260px; height:170px; border-radius:12px; overflow:hidden; background:#eee;
+      box-shadow:0 6px 16px rgba(0,0,0,.12)
+    }
+    .slide img{width:100%; height:100%; object-fit:cover}
+
+    @keyframes scroll{
+      0%{ transform: translateX(0) }
+      100%{ transform: translateX(-50%) }
+    }
+
+    /* Serviços */
+    .grid{
+      display:grid; gap:12px;
+      grid-template-columns: repeat( auto-fit, minmax(220px, 1fr) );
+    }
+    .service{
+      background:#fff; border-radius:14px; padding:14px;
+      box-shadow:0 8px 22px rgba(0,0,0,.1);
+      display:flex; align-items:center; gap:12px;
+    }
+    .service .thumb{
+      width:64px; height:64px; border-radius:12px; overflow:hidden; background:#f2f2f2;
+      box-shadow: inset 0 0 0 2px rgba(0,0,0,.04);
+    }
+    .service .thumb img{width:100%; height:100%; object-fit:cover}
+    .service h4{margin:0; color:#222}
+    .service p{margin:2px 0 0; color:#555; font-weight:700}
+
+    /* CTA WhatsApp */
+    .cta{ text-align:center; }
+    .whats{
+      display:inline-flex; align-items:center; gap:10px; padding:14px 22px; border-radius:999px; border:0; cursor:pointer;
+      background:var(--verde-whats); color:#fff; font-weight:800; font-size:1.05rem;
+      box-shadow:0 10px 22px rgba(37,211,102,.35);
+    }
+    .whats:active{ transform:scale(.98) }
+
+    /* Responsividade pequena */
+    @media (max-width:420px){
+      .gift{width:160px; height:160px}
+      .slide{min-width:220px; height:150px}
+    }
+  </style>
+</head>
+<body>
+
+  <!-- brilhinhos -->
+  <div class="sparkles" aria-hidden="true"></div>
+
+  <header>
+    <!-- LOGO: use a sua URL (fornecida) -->
+    <img src="https://i.postimg.cc/hvpGjfnT/IMG-0187-1.jpg" alt="Espaço Florescer" />
+  </header>
+
+  <main class="container">
+    <!-- PRESENTE -->
+    <section class="gift-wrap" aria-label="Presente Surpresa">
+      <div class="gift" id="gift">
+        <div class="box"></div>
+        <div class="ribbon-v"></div>
+        <div class="ribbon-h"></div>
+        <div class="lid"></div>
+        <div class="bow">
+          <div class="loop left"></div>
+          <div class="loop right"></div>
+          <div class="knot"></div>
+        </div>
+        <div class="shadow"></div>
+      </div>
+      <div class="hint call">🎁 Clique para abrir seu presente</div>
+    </section>
+
+    <!-- REVELAÇÃO -->
+    <section class="reveal" id="reveal">
+      <!-- prêmio / desconto -->
+      <div class="card win">
+        <span class="badge">🎉 Parabéns!</span>
+        <h2>Você ganhou <strong>35% de desconto</strong> em <strong>qualquer serviço 4D</strong>.</h2>
+        <div class="coupon">
+          <span class="chip" id="couponText">CUPOM: FLORESCER35</span>
+          <button class="copy" id="copyBtn">Copiar</button>
+        </div>
+      </div>
+
+      <!-- carrossel -->
+      <div class="card">
+        <h3 style="margin:6px 0 12px">Nosso estúdio &amp; trabalhos</h3>
+        <div class="carousel">
+          <div class="track" id="track">
+            <!-- DICA: Troque as URLs abaixo pelas suas fotos reais (a primeira pode ser a foto da Rocelle) -->
+            <figure class="slide"><img src="https://i.postimg.cc/hvpGjfnT/IMG-0187-1.jpg" alt="Rocelle / Espaço Florescer"></figure>
+            <figure class="slide"><img src="https://picsum.photos/seed/florescer1/800/600" alt="Serviço 1"></figure>
+            <figure class="slide"><img src="https://picsum.photos/seed/florescer2/800/600" alt="Serviço 2"></figure>
+            <figure class="slide"><img src="https://picsum.photos/seed/florescer3/800/600" alt="Serviço 3"></figure>
+            <figure class="slide"><img src="https://picsum.photos/seed/florescer4/800/600" alt="Serviço 4"></figure>
+
+            <!-- duplicação para loop perfeito -->
+            <figure class="slide"><img src="https://i.postimg.cc/hvpGjfnT/IMG-0187-1.jpg" alt="Rocelle / Espaço Florescer"></figure>
+            <figure class="slide"><img src="https://picsum.photos/seed/florescer1/800/600" alt="Serviço 1"></figure>
+            <figure class="slide"><img src="https://picsum.photos/seed/florescer2/800/600" alt="Serviço 2"></figure>
+            <figure class="slide"><img src="https://picsum.photos/seed/florescer3/800/600" alt="Serviço 3"></figure>
+            <figure class="slide"><img src="https://picsum.photos/seed/florescer4/800/600" alt="Serviço 4"></figure>
+          </div>
+        </div>
+      </div>
+
+      <!-- serviços -->
+      <div class="card">
+        <h3 style="margin:6px 0 14px">Serviços em destaque</h3>
+        <div class="grid">
+          <!-- Troque imagens/valores conforme sua tabela -->
+          <div class="service">
+            <div class="thumb"><img src="https://picsum.photos/seed/sobrancelhas/300/300" alt="Sobrancelhas 4D"></div>
+            <div>
+              <h4>👁️ Sobrancelhas 4D</h4>
+              <p>de R$ 199,90 por <span style="color:var(--rosa-escuro)">R$ 129,90</span> com o cupom</p>
+            </div>
+          </div>
+          <div class="service">
+            <div class="thumb"><img src="https://picsum.photos/seed/cilios/300/300" alt="Cílios"></div>
+            <div>
+              <h4>🌸 Extensão de Cílios</h4>
+              <p>de R$ 159,90 por <span style="color:var(--rosa-escuro)">R$ 103,90</span></p>
+            </div>
+          </div>
+          <div class="service">
+            <div class="thumb"><img src="https://picsum.photos/seed/maquiagem/300/300" alt="Maquiagem"></div>
+            <div>
+              <h4>💄 Maquiagem Profissional</h4>
+              <p>de R$ 199,90 por <span style="color:var(--rosa-escuro)">R$ 129,90</span></p>
+            </div>
+          </div>
+          <div class="service">
+            <div class="thumb"><img src="https://picsum.photos/seed/limpeza/300/300" alt="Estética facial"></div>
+            <div>
+              <h4>✨ Estética Facial</h4>
+              <p>de R$ 149,90 por <span style="color:var(--rosa-escuro)">R$ 97,40</span></p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- CTA -->
+      <div class="card cta">
+        <p style="margin:6px 0 14px">Garanta seu desconto agora mesmo pelo WhatsApp:</p>
+        <button class="whats" id="whatsBtn">💬 Agendar meu horário</button>
+        <p style="margin:10px 0 0; font-size:.95rem; color:#666">
+          Mostre este cupom <strong>FLORESCER35</strong> no atendimento.
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <!-- contêiner de confete -->
+  <div class="confetti" id="confetti"></div>
+
+  <script>
+    // -------- brilhinhos do fundo --------
+    (function makeSparkles(){
+      const wrap = document.querySelector('.sparkles');
+      const total = 40;
+      for(let i=0;i<total;i++){
+        const s = document.createElement('span');
+        s.style.left = Math.random()*100 + '%';
+        s.style.top = Math.random()*100 + '%';
+        s.style.animationDelay = (Math.random()*3)+'s';
+        s.style.transform = `scale(${0.6 + Math.random()*1.2})`;
+        wrap.appendChild(s);
+      }
+    })();
+
+    // -------- presente -> explosão + confete + revelar --------
+    const gift = document.getElementById('gift');
+    const reveal = document.getElementById('reveal');
+    const confetti = document.getElementById('confetti');
+
+    gift.addEventListener('click', () => {
+      explodeGift();
+      dropConfetti();
+      setTimeout(()=> {
+        document.querySelector('.gift-wrap').style.display='none';
+        reveal.style.display='block';
+        window.scrollTo({top:0, behavior:'smooth'});
+      }, 750);
+    });
+
+    function explodeGift(){
+      // anima a tampa subir levemente
+      gift.animate([
+        { transform:'translateY(0) scale(1)', opacity:1 },
+        { transform:'translateY(-6px) scale(1.05)', opacity:1 },
+        { transform:'translateY(0) scale(.96)', opacity:.9 }
+      ], {duration:420, easing:'cubic-bezier(.2,.8,.2,1)'});
+      // “desmonta” visualmente
+      gift.style.filter = 'drop-shadow(0 14px 35px rgba(255,79,160,.85))';
+    }
+
+    function dropConfetti(){
+      const N = 90;
+      const w = window.innerWidth, h = window.innerHeight;
+      for(let i=0;i<N;i++){
+        const p = document.createElement('div');
+        p.className='piece';
+        const x = w/2, y = (window.scrollY || 0) + h*0.30;
+        const tx = (Math.random()*w*1.2 - w*0.6) + 'px';
+        const ty = (h*0.8 + Math.random()*h*0.5) + 'px';
+        const rot = (Math.random()*720 - 360) + 'deg';
+        p.style.left = x+'px';
+        p.style.top = y+'px';
+        p.style.setProperty('--tx', tx);
+        p.style.setProperty('--ty', ty);
+        p.style.setProperty('--rot', rot);
+        p.style.background = randomConfettiColor();
+        p.style.animationDuration = (0.9 + Math.random()*0.9)+'s';
+        confetti.appendChild(p);
+        // remove depois
+        setTimeout(()=>p.remove(), 2200);
+      }
+    }
+
+    function randomConfettiColor(){
+      const colors = [
+        '#ff4fa0','#ff8cc2','#ffd2e6','#f7a8c8',
+        '#25d366','#ffd166','#a78bfa','#60a5fa'
+      ];
+      return colors[Math.floor(Math.random()*colors.length)];
+    }
+
+    // -------- copiar cupom --------
+    document.getElementById('copyBtn').addEventListener('click', async ()=>{
+      const code = 'FLORESCER35';
+      try{
+        await navigator.clipboard.writeText(code);
+        const btn = document.getElementById('copyBtn');
+        const old = btn.textContent;
+        btn.textContent = 'Copiado!';
+        setTimeout(()=> btn.textContent = old, 1200);
+      }catch(e){
+        alert('Copie o cupom: ' + code);
+      }
+    });
+
+    // -------- CTA WhatsApp (troque o número!) --------
+    document.getElementById('whatsBtn').addEventListener('click', ()=>{
+      // Substitua pelo seu número com DDI, por ex.: 55DDDNUMERO
+      const phone = '5599999999999';
+      const msg = encodeURIComponent('Olá! Ganhei 35% em qualquer serviço 4D no site 🎁 Quero agendar.');
+      window.open(`https://wa.me/${phone}?text=${msg}`, '_blank');
+    });
+  </script>
+
+  <!--
+    DICAS para GitHub Pages:
+    - Salve este arquivo como index.html na raiz do repositório.
+    - Troque as imagens do carrossel nos <figure class="slide"><img ...>> (use URLs https://).
+    - Troque o número do WhatsApp na variável `phone` acima.
+    - Ajuste preços / serviços nos cards.
+  -->
+</body>
+</html>
+<!-- partial -->
+  
+</body>
+</html>
